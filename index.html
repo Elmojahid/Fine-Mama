@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fine Mama | Fine Moroccan Dining in Marrakech</title>
+    <meta name="description" content="Experience authentic Moroccan cuisine reimagined at Fine Mama, Marrakech's premier fine dining destination.">
+    
+    <!-- SEO & Metadata -->
+    <link rel="canonical" href="https://finemama.ma/">
+    <meta property="og:title" content="Fine Mama | Fine Moroccan Dining in Marrakech">
+    <meta property="og:description" content="Experience authentic Moroccan cuisine reimagined at Fine Mama, Marrakech's premier fine dining destination.">
+    <meta property="og:image" content="https://finemama.ma/og-image.jpg">
+    <meta property="og:url" content="https://finemama.ma/">
+    <meta property="og:type" content="restaurant.restaurant">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Fine Mama",
+      "image": "https://finemama.ma/og-image.jpg",
+      "description": "Experience authentic Moroccan cuisine reimagined at Fine Mama, Marrakech's premier fine dining destination.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "14 Derb Jdid, Rue Riad Zitoun el Jdid",
+        "addressLocality": "Marrakech",
+        "addressRegion": "Marrakech-Safi",
+        "postalCode": "40000",
+        "addressCountry": "MA"
+      },
+      "telephone": "+212 524 38 42 00",
+      "url": "https://finemama.ma/",
+      "servesCuisine": "Moroccan"
+    }
+    </script>
+
+    <!-- Suppress Tailwind Production Warning -->
+    <script>
+        const originalConsoleWarn = console.warn;
+        console.warn = function() {
+            if (arguments[0] && typeof arguments[0] === 'string' && arguments[0].includes('cdn.tailwindcss.com should not be used in production')) return;
+            originalConsoleWarn.apply(console, arguments);
+        };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="tailwind.config.js"></script>
+    <link href="style.css" rel="stylesheet">
+</head>
+<body class="bg-mama-deep text-mama-cream font-sans overflow-x-hidden">
+    <!-- Custom Cursor -->
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+    
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="w-12 h-12 rounded-full border-2 border-mama-gold flex items-center justify-center group-hover:border-mama-gold-light transition-colors">
+                        <span class="font-serif text-2xl text-mama-gold group-hover:text-mama-gold-light transition-colors">FM</span>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-serif text-xl text-mama-cream tracking-wider">FINE MAMA</h1>
+                        <p class="text-xs text-mama-gold tracking-[0.3em] uppercase">Marrakech</p>
+                    </div>
+                </a>
+                
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-10">
+                    <a href="#about" class="nav-link text-sm tracking-widest uppercase text-mama-cream/80 hover:text-mama-gold transition-colors">Our Story</a>
+                    <a href="#menu" class="nav-link text-sm tracking-widest uppercase text-mama-cream/80 hover:text-mama-gold transition-colors">Menu</a>
+                    <a href="#experience" class="nav-link text-sm tracking-widest uppercase text-mama-cream/80 hover:text-mama-gold transition-colors">Experience</a>
+                    <a href="#gallery" class="nav-link text-sm tracking-widest uppercase text-mama-cream/80 hover:text-mama-gold transition-colors">Gallery</a>
+                    <a href="#contact" class="nav-link text-sm tracking-widest uppercase text-mama-cream/80 hover:text-mama-gold transition-colors">Contact</a>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="hidden lg:block">
+                    <a href="#reservation" class="btn-gold px-8 py-3 text-sm font-medium tracking-wider uppercase text-mama-deep rounded-full">
+                        Reserve Table
+                    </a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" aria-label="Open mobile menu" aria-haspopup="menu" aria-expanded="false" class="lg:hidden p-2 text-mama-cream hover:text-mama-gold transition-colors">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="lg:hidden fixed inset-0 bg-mama-deep/98 backdrop-blur-xl z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+            <div class="flex flex-col items-center justify-center h-full space-y-8">
+                <a href="#about" class="mobile-nav-link text-2xl font-serif text-mama-cream hover:text-mama-gold transition-colors">Our Story</a>
+                <a href="#menu" class="mobile-nav-link text-2xl font-serif text-mama-cream hover:text-mama-gold transition-colors">Menu</a>
+                <a href="#experience" class="mobile-nav-link text-2xl font-serif text-mama-cream hover:text-mama-gold transition-colors">Experience</a>
+                <a href="#gallery" class="mobile-nav-link text-2xl font-serif text-mama-cream hover:text-mama-gold transition-colors">Gallery</a>
+                <a href="#contact" class="mobile-nav-link text-2xl font-serif text-mama-cream hover:text-mama-gold transition-colors">Contact</a>
+                <a href="#reservation" class="btn-gold px-10 py-4 text-lg font-medium tracking-wider uppercase text-mama-deep rounded-full mt-4">
+                    Reserve Table
+                </a>
+            </div>
+            <button id="mobile-menu-close" aria-label="Close mobile menu" class="absolute top-6 right-6 p-2 text-mama-cream hover:text-mama-gold transition-colors">
+                <i data-lucide="x" class="w-8 h-8"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0">
+            <img src="http://static.photos/restaurant/1200x630/1" alt="Fine Mama Interior" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-b from-mama-deep/70 via-mama-deep/50 to-mama-deep"></div>
+            <div class="absolute inset-0 hero-pattern opacity-30"></div>
+        </div>
+        
+        <!-- Decorative Elements -->
+        <div class="absolute top-20 left-10 w-32 h-32 border border-mama-gold/20 rounded-full animate-float hidden lg:block"></div>
+        <div class="absolute bottom-40 right-20 w-48 h-48 border border-mama-gold/10 rounded-full animate-float hidden lg:block" style="animation-delay: 2s;"></div>
+        
+        <!-- Content -->
+        <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+            <p class="text-mama-gold text-sm tracking-[0.4em] uppercase mb-6 animate-fade-up" style="animation-delay: 0.2s;">Welcome to Marrakech</p>
+            <h1 class="font-serif text-5xl sm:text-7xl lg:text-8xl xl:text-9xl text-mama-cream mb-8 leading-none animate-fade-up text-glow" style="animation-delay: 0.4s;">
+                Fine <span class="gold-gradient italic">Mama</span>
+            </h1>
+            <p class="text-lg sm:text-xl text-mama-cream/80 max-w-2xl mx-auto mb-12 font-light leading-relaxed animate-fade-up" style="animation-delay: 0.6s;">
+                Where centuries of Moroccan culinary tradition meet contemporary fine dining. 
+                An intimate journey through the flavors of the Maghreb.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 animate-fade-up" style="animation-delay: 0.8s;">
+                <a href="#reservation" class="btn-gold px-10 py-4 text-sm font-medium tracking-wider uppercase text-mama-deep rounded-full w-full sm:w-auto text-center">
+                    Book Your Experience
+                </a>
+                <a href="#menu" class="px-10 py-4 text-sm font-medium tracking-wider uppercase text-mama-cream border border-mama-gold/50 rounded-full hover:bg-mama-gold/10 transition-all w-full sm:w-auto text-center">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <div class="w-6 h-10 border-2 border-mama-gold/50 rounded-full flex justify-center pt-2">
+                <div class="w-1 h-2 bg-mama-gold rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <!-- Image Grid -->
+                <div class="relative scroll-reveal">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="space-y-4 mt-12">
+                            <div class="image-reveal rounded-2xl overflow-hidden">
+                                <img src="http://static.photos/food/640x360/42" alt="Moroccan Dish" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-700" loading="lazy">
+                            </div>
+                            <div class="image-reveal rounded-2xl overflow-hidden" style="transition-delay: 0.2s;">
+                                <img src="http://static.photos/restaurant/640x360/88" alt="Restaurant Interior" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-700" loading="lazy">
+                            </div>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="image-reveal rounded-2xl overflow-hidden" style="transition-delay: 0.1s;">
+                                <img src="http://static.photos/craft/640x360/15" alt="Traditional Craft" class="w-full h-48 object-cover hover:scale-110 transition-transform duration-700" loading="lazy">
+                            </div>
+                            <div class="image-reveal rounded-2xl overflow-hidden" style="transition-delay: 0.3s;">
+                                <img src="http://static.photos/food/640x360/73" alt="Fine Dining" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-700" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Floating Badge -->
+                    <div class="absolute -bottom-6 -right-6 bg-mama-gold text-mama-deep p-6 rounded-2xl shadow-2xl animate-float">
+                        <p class="font-serif text-4xl font-bold">25+</p>
+                        <p class="text-sm uppercase tracking-wider">Years of Excellence</p>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="scroll-reveal">
+                    <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">Our Story</p>
+                    <h2 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-mama-cream mb-8 leading-tight">
+                        A Legacy of <span class="gold-gradient italic">Moroccan</span> Hospitality
+                    </h2>
+                    <div class="space-y-6 text-mama-cream/70 leading-relaxed">
+                        <p>
+                            Founded in 1998 by Chef Fatima Benali, Fine Mama began as a humble family kitchen 
+                            in the heart of Marrakech's ancient medina. What started as a mother's love for 
+                            sharing traditional recipes has evolved into one of Morocco's most celebrated 
+                            fine dining destinations.
+                        </p>
+                        <p>
+                            Our philosophy is simple: honor the past while embracing innovation. Each dish 
+                            tells a story of generations, from the spice markets of Fez to the coastal 
+                            kitchens of Essaouira, reimagined through a contemporary lens.
+                        </p>
+                        <p>
+                            Today, under the guidance of Executive Chef Youssef Alami, Fine Mama continues 
+                            to push boundaries while staying true to our roots—creating unforgettable 
+                            experiences that celebrate the rich tapestry of Moroccan cuisine.
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-mama-gold/20">
+                        <div>
+                            <p class="font-serif text-3xl text-mama-gold mb-2">3</p>
+                            <p class="text-sm text-mama-cream/60 uppercase tracking-wider">Michelin Stars</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-mama-gold mb-2">50K+</p>
+                            <p class="text-sm text-mama-cream/60 uppercase tracking-wider">Guests Served</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-3xl text-mama-gold mb-2">12</p>
+                            <p class="text-sm text-mama-cream/60 uppercase tracking-wider">Signature Dishes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="py-24 lg:py-32 relative">
+        <div class="absolute inset-0 bg-mama-navy/50"></div>
+        <div class="absolute inset-0 hero-pattern opacity-20"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">The Experience</p>
+                <h2 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-mama-cream">
+                    Dining <span class="gold-gradient italic">Reimagined</span>
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Experience Card 1 -->
+                <div class="group scroll-reveal" style="transition-delay: 0.1s;">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="http://static.photos/restaurant/640x360/22" alt="The Riad" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mama-deep via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="w-12 h-12 bg-mama-gold rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="home" class="w-6 h-6 text-mama-deep"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-2xl text-mama-cream mb-3">The Riad Setting</h3>
+                    <p class="text-mama-cream/60 leading-relaxed">
+                        Dine in our beautifully restored 18th-century riad, where intricate zellige tiles, 
+                        carved cedar ceilings, and candlelit courtyards create an atmosphere of timeless elegance.
+                    </p>
+                </div>
+                
+                <!-- Experience Card 2 -->
+                <div class="group scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="http://static.photos/food/640x360/91" alt="Chef's Table" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mama-deep via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="w-12 h-12 bg-mama-gold rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="chef-hat" class="w-6 h-6 text-mama-deep"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-2xl text-mama-cream mb-3">Chef's Table</h3>
+                    <p class="text-mama-cream/60 leading-relaxed">
+                        An intimate 8-seat experience where Chef Youssef personally guides you through 
+                        a 12-course tasting menu, sharing stories and techniques behind each creation.
+                    </p>
+                </div>
+                
+                <!-- Experience Card 3 -->
+                <div class="group scroll-reveal" style="transition-delay: 0.3s;">
+                    <div class="relative overflow-hidden rounded-2xl mb-6">
+                        <img src="http://static.photos/outdoor/640x360/55" alt="Rooftop Terrace" class="w-full h-80 object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                        <div class="absolute inset-0 bg-gradient-to-t from-mama-deep via-transparent to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6">
+                            <div class="w-12 h-12 bg-mama-gold rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="sunset" class="w-6 h-6 text-mama-deep"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <h3 class="font-serif text-2xl text-mama-cream mb-3">Rooftop Terrace</h3>
+                    <p class="text-mama-cream/60 leading-relaxed">
+                        Watch the sun set over the Atlas Mountains from our panoramic rooftop, where 
+                        cocktails infused with Moroccan botanicals complement stunning views.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-24 lg:py-32 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">Culinary Journey</p>
+                <h2 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-mama-cream mb-8">
+                    Our <span class="gold-gradient italic">Menu</span>
+                </h2>
+                
+                <!-- Menu Tabs -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="menu-tab active px-6 py-3 text-sm tracking-wider uppercase border border-mama-gold/50 rounded-full transition-all hover:bg-mama-gold hover:text-mama-deep" data-category="tasting">
+                        Tasting Menu
+                    </button>
+                    <button class="menu-tab px-6 py-3 text-sm tracking-wider uppercase border border-mama-gold/30 text-mama-cream/60 rounded-full transition-all hover:bg-mama-gold hover:text-mama-deep hover:border-mama-gold" data-category="starters">
+                        Starters
+                    </button>
+                    <button class="menu-tab px-6 py-3 text-sm tracking-wider uppercase border border-mama-gold/30 text-mama-cream/60 rounded-full transition-all hover:bg-mama-gold hover:text-mama-deep hover:border-mama-gold" data-category="mains">
+                        Main Courses
+                    </button>
+                    <button class="menu-tab px-6 py-3 text-sm tracking-wider uppercase border border-mama-gold/30 text-mama-cream/60 rounded-full transition-all hover:bg-mama-gold hover:text-mama-deep hover:border-mama-gold" data-category="desserts">
+                        Desserts
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Menu Content -->
+            <div id="menu-content" class="grid lg:grid-cols-2 gap-8 lg:gap-16">
+                <!-- Dynamic menu items will be inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Parallax Quote Section -->
+    <section class="parallax-bg py-32 relative" style="background-image: url('http://static.photos/restaurant/1200x630/33');">
+        <div class="absolute inset-0 bg-mama-deep/80"></div>
+        <div class="relative max-w-4xl mx-auto px-6 text-center scroll-reveal">
+            <i data-lucide="quote" class="w-16 h-16 text-mama-gold/30 mx-auto mb-8"></i>
+            <blockquote class="font-serif text-3xl lg:text-4xl xl:text-5xl text-mama-cream leading-tight mb-8">
+                "To eat is to receive a gift from the earth. 
+                At Fine Mama, we honor that gift with every plate we create."
+            </blockquote>
+            <div class="flex items-center justify-center gap-4">
+                <img src="http://static.photos/people/200x200/77" alt="Chef Youssef Alami" class="w-16 h-16 rounded-full object-cover border-2 border-mama-gold" loading="lazy">
+                <div class="text-left">
+                    <p class="font-serif text-lg text-mama-gold">Chef Youssef Alami</p>
+                    <p class="text-sm text-mama-cream/60">Executive Chef</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">Visual Journey</p>
+                <h2 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-mama-cream">
+                    Gallery <span class="gold-gradient italic">& Moments</span>
+                </h2>
+            </div>
+            
+            <!-- Masonry Gallery -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 auto-rows-[200px]">
+                <div class="row-span-2 scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.05s;">
+                    <img src="http://static.photos/food/640x360/11" alt="Dish" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.1s;">
+                    <img src="http://static.photos/restaurant/640x360/44" alt="Interior" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="row-span-2 scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.15s;">
+                    <img src="http://static.photos/food/640x360/66" alt="Plating" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.2s;">
+                    <img src="http://static.photos/craft/640x360/28" alt="Details" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.25s;">
+                    <img src="http://static.photos/food/640x360/99" alt="Cocktail" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="row-span-2 scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.3s;">
+                    <img src="http://static.photos/restaurant/640x360/55" alt="Atmosphere" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.35s;">
+                    <img src="http://static.photos/food/640x360/33" alt="Dessert" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+                <div class="scroll-reveal gallery-item cursor-pointer group relative overflow-hidden rounded-xl" style="transition-delay: 0.4s;">
+                    <img src="http://static.photos/outdoor/640x360/11" alt="Terrace" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" loading="lazy">
+                    <div class="absolute inset-0 bg-mama-deep/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-mama-gold"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-24 lg:py-32 relative overflow-hidden bg-mama-navy/30">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">Guest Experiences</p>
+                <h2 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-mama-cream">
+                    What They <span class="gold-gradient italic">Say</span>
+                </h2>
+            </div>
+            
+            <!-- Testimonials Slider -->
+            <div class="relative max-w-4xl mx-auto">
+                <div id="testimonials-container" class="overflow-hidden">
+                    <div id="testimonials-track" class="flex transition-transform duration-500 ease-out">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-card active w-full flex-shrink-0 px-4">
+                            <div class="text-center">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                </div>
+                                <p class="font-serif text-2xl lg:text-3xl text-mama-cream leading-relaxed mb-8">
+                                    "An absolutely transcendent dining experience. The tagine de pigeon was 
+                                    the best I've ever tasted, and the service was impeccable. Fine Mama 
+                                    has set a new standard for Moroccan cuisine."
+                                </p>
+                                <div class="flex items-center justify-center gap-4">
+                                    <img src="http://static.photos/people/200x200/12" alt="Guest" class="w-14 h-14 rounded-full object-cover border-2 border-mama-gold" loading="lazy">
+                                    <div class="text-left">
+                                        <p class="font-medium text-mama-cream">Marie-Claire Dubois</p>
+                                        <p class="text-sm text-mama-cream/60">Food Critic, Le Monde</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-card inactive w-full flex-shrink-0 px-4">
+                            <div class="text-center">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                </div>
+                                <p class="font-serif text-2xl lg:text-3xl text-mama-cream leading-relaxed mb-8">
+                                    "The Chef's Table experience was nothing short of magical. Watching 
+                                    Chef Youssef work while learning about the history of each dish made 
+                                    this dinner unforgettable. A must-visit in Marrakech."
+                                </p>
+                                <div class="flex items-center justify-center gap-4">
+                                    <img src="http://static.photos/people/200x200/45" alt="Guest" class="w-14 h-14 rounded-full object-cover border-2 border-mama-gold" loading="lazy">
+                                    <div class="text-left">
+                                        <p class="font-medium text-mama-cream">James Morrison</p>
+                                        <p class="text-sm text-mama-cream/60">Travel Photographer</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-card inactive w-full flex-shrink-0 px-4">
+                            <div class="text-center">
+                                <div class="flex justify-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-mama-gold fill-mama-gold"></i>
+                                </div>
+                                <p class="font-serif text-2xl lg:text-3xl text-mama-cream leading-relaxed mb-8">
+                                    "We celebrated our anniversary at Fine Mama and it exceeded every 
+                                    expectation. The rooftop sunset, the exquisite wine pairing, and the 
+                                    warm hospitality made it a night we'll cherish forever."
+                                </p>
+                                <div class="flex items-center justify-center gap-4">
+                                    <img src="http://static.photos/people/200x200/88" alt="Guest" class="w-14 h-14 rounded-full object-cover border-2 border-mama-gold" loading="lazy">
+                                    <div class="text-left">
+                                        <p class="font-medium text-mama-cream">Sarah & Michael Chen</p>
+                                        <p class="text-sm text-mama-cream/60">New York, USA</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <div class="flex justify-center gap-4 mt-12">
+                    <button id="prev-testimonial" aria-label="Previous testimonial" class="w-12 h-12 rounded-full border border-mama-gold/50 flex items-center justify-center text-mama-gold hover:bg-mama-gold hover:text-mama-deep transition-all">
+                        <i data-lucide="chevron-left" class="w-5 h-5"></i>
+                    </button>
+                    <button id="next-testimonial" aria-label="Next testimonial" class="w-12 h-12 rounded-full border border-mama-gold/50 flex items-center justify-center text-mama-gold hover:bg-mama-gold hover:text-mama-deep transition-all">
+                        <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="py-24 lg:py-32 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Form -->
+                <div class="scroll-reveal">
+                    <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">Reservations</p>
+                    <h2 class="font-serif text-4xl lg:text-5xl text-mama-cream mb-8">
+                        Book Your <span class="gold-gradient italic">Table</span>
+                    </h2>
+                    <p class="text-mama-cream/60 mb-8 leading-relaxed">
+                        Join us for an unforgettable culinary journey. For parties larger than 8, 
+                        private events, or special requests, please contact us directly.
+                    </p>
+                    
+                    <form id="reservation-form" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm text-mama-cream/60 uppercase tracking-wider mb-2">Name</label>
+                                <input type="text" required class="w-full bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-3 text-mama-cream focus:border-mama-gold focus:outline-none transition-colors" placeholder="Your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-mama-cream/60 uppercase tracking-wider mb-2">Email</label>
+                                <input type="email" required class="w-full bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-3 text-mama-cream focus:border-mama-gold focus:outline-none transition-colors" placeholder="your@email.com">
+                            </div>
+                        </div>
+                        
+                        <div class="grid sm:grid-cols-3 gap-6">
+                            <div>
+                                <label class="block text-sm text-mama-cream/60 uppercase tracking-wider mb-2">Date</label>
+                                <input type="date" required class="w-full bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-3 text-mama-cream focus:border-mama-gold focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-mama-cream/60 uppercase tracking-wider mb-2">Time</label>
+                                <select required class="w-full bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-3 text-mama-cream focus:border-mama-gold focus:outline-none transition-colors">
+                                    <option value="">Select time</option>
+                                    <option value="19:00">7:00 PM</option>
+                                    <option value="19:30">7:30 PM</option>
+                                    <option value="20:00">8:00 PM</option>
+                                    <option value="20:30">8:30 PM</option>
+                                    <option value="21:00">9:00 PM</option>
+                                    <option value="21:30">9:30 PM</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-mama-cream/60 uppercase tracking-wider mb-2">Guests</label>
+                                <select required class="w-full bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-3 text-mama-cream focus:border-mama-gold focus:outline-none transition-colors">
+                                    <option value="1">1 Guest</option>
+                                    <option value="2" selected>2 Guests</option>
+                                    <option value="3">3 Guests</option>
+                                    <option value="4">4 Guests</option>
+                                    <option value="5">5 Guests</option>
+                                    <option value="6">6 Guests</option>
+                                    <option value="7">7 Guests</option>
+                                    <option value="8">8 Guests</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm text-mama-cream/60 uppercase tracking-wider mb-2">Special Requests</label>
+                            <textarea rows="3" class="w-full bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-3 text-mama-cream focus:border-mama-gold focus:outline-none transition-colors resize-none" placeholder="Dietary restrictions, celebrations, seating preferences..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn-gold w-full sm:w-auto px-12 py-4 text-sm font-medium tracking-wider uppercase text-mama-deep rounded-full">
+                            Confirm Reservation
+                        </button>
+                    </form>
+                    
+                    <!-- Success Message -->
+                    <div id="reservation-success" class="hidden mt-6 p-6 bg-green-500/20 border border-green-500/50 rounded-lg">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="check-circle" class="w-6 h-6 text-green-400"></i>
+                            <p class="text-green-400">Reservation request received! We'll confirm shortly.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Info Cards -->
+                <div class="space-y-6 scroll-reveal" style="transition-delay: 0.2s;">
+                    <div class="bg-mama-navy/30 p-8 rounded-2xl border border-mama-gold/20">
+                        <div class="w-12 h-12 bg-mama-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="clock" class="w-6 h-6 text-mama-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-mama-cream mb-2">Opening Hours</h3>
+                        <div class="space-y-2 text-mama-cream/60">
+                            <p class="flex justify-between"><span>Tuesday - Sunday</span><span>7:00 PM - 11:00 PM</span></p>
+                            <p class="flex justify-between"><span>Monday</span><span>Closed</span></p>
+                            <p class="text-sm mt-4 text-mama-gold">Lunch service available on request for private events</p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-mama-navy/30 p-8 rounded-2xl border border-mama-gold/20">
+                        <div class="w-12 h-12 bg-mama-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="map-pin" class="w-6 h-6 text-mama-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-mama-cream mb-2">Location</h3>
+                        <p class="text-mama-cream/60 mb-4">
+                            14 Derb Jdid, Rue Riad Zitoun el Jdid<br>
+                            Medina, Marrakech 40000, Morocco
+                        </p>
+                        <a href="https://maps.google.com" target="_blank" class="text-mama-gold hover:text-mama-gold-light transition-colors text-sm uppercase tracking-wider flex items-center gap-2">
+                            Get Directions <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="bg-mama-navy/30 p-8 rounded-2xl border border-mama-gold/20">
+                        <div class="w-12 h-12 bg-mama-gold/20 rounded-full flex items-center justify-center mb-4">
+                            <i data-lucide="phone" class="w-6 h-6 text-mama-gold"></i>
+                        </div>
+                        <h3 class="font-serif text-xl text-mama-cream mb-2">Contact</h3>
+                        <div class="space-y-2 text-mama-cream/60">
+                            <p>+212 524 38 42 00</p>
+                            <p>reservations@finemama.ma</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 lg:py-32 relative bg-mama-navy/20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-reveal">
+                <p class="text-mama-gold text-sm tracking-[0.3em] uppercase mb-4">Stay Connected</p>
+                <h2 class="font-serif text-4xl lg:text-5xl xl:text-6xl text-mama-cream">
+                    Follow Our <span class="gold-gradient italic">Journey</span>
+                </h2>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#" class="group flex items-center gap-4 px-8 py-4 border border-mama-gold/30 rounded-full hover:bg-mama-gold hover:border-mama-gold transition-all">
+                    <i data-lucide="instagram" class="w-6 h-6 text-mama-gold group-hover:text-mama-deep transition-colors"></i>
+                    <span class="text-mama-cream group-hover:text-mama-deep transition-colors">@finemama.marrakech</span>
+                </a>
+                <a href="#" class="group flex items-center gap-4 px-8 py-4 border border-mama-gold/30 rounded-full hover:bg-mama-gold hover:border-mama-gold transition-all">
+                    <i data-lucide="facebook" class="w-6 h-6 text-mama-gold group-hover:text-mama-deep transition-colors"></i>
+                    <span class="text-mama-cream group-hover:text-mama-deep transition-colors">Fine Mama Marrakech</span>
+                </a>
+                <a href="#" class="group flex items-center gap-4 px-8 py-4 border border-mama-gold/30 rounded-full hover:bg-mama-gold hover:border-mama-gold transition-all">
+                    <i data-lucide="twitter" class="w-6 h-6 text-mama-gold group-hover:text-mama-deep transition-colors"></i>
+                    <span class="text-mama-cream group-hover:text-mama-deep transition-colors">@FineMama</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-mama-gold/20">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full border-2 border-mama-gold flex items-center justify-center">
+                            <span class="font-serif text-lg text-mama-gold">FM</span>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-mama-cream">FINE MAMA</h3>
+                            <p class="text-xs text-mama-gold tracking-wider">MARRAKECH</p>
+                        </div>
+                    </div>
+                    <p class="text-mama-cream/60 max-w-md leading-relaxed">
+                        A celebration of Moroccan culinary heritage, where tradition meets innovation 
+                        in the heart of Marrakech's ancient medina.
+                    </p>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="font-serif text-lg text-mama-cream mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#about" class="text-mama-cream/60 hover:text-mama-gold transition-colors">Our Story</a></li>
+                        <li><a href="#menu" class="text-mama-cream/60 hover:text-mama-gold transition-colors">Menu</a></li>
+                        <li><a href="#experience" class="text-mama-cream/60 hover:text-mama-gold transition-colors">Experiences</a></li>
+                        <li><a href="#reservation" class="text-mama-cream/60 hover:text-mama-gold transition-colors">Reservations</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="font-serif text-lg text-mama-cream mb-6">Newsletter</h4>
+                    <p class="text-mama-cream/60 text-sm mb-4">Subscribe for exclusive events and seasonal menus.</p>
+                    <form class="flex gap-2">
+                        <input type="email" placeholder="Your email" class="flex-1 bg-mama-navy/50 border border-mama-gold/30 rounded-lg px-4 py-2 text-mama-cream text-sm focus:border-mama-gold focus:outline-none transition-colors">
+                        <button type="submit" class="btn-gold px-4 py-2 rounded-lg">
+                            <i data-lucide="send" class="w-4 h-4 text-mama-deep"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-mama-gold/20 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-mama-cream/40 text-sm">&copy; 2024 Fine Mama. All rights reserved.</p>
+                <div class="flex gap-6 text-sm">
+                    <a href="#" class="text-mama-cream/40 hover:text-mama-gold transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-mama-cream/40 hover:text-mama-gold transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 bg-mama-deep/95 z-50 hidden items-center justify-center p-4">
+        <button id="lightbox-close" aria-label="Close image gallery" class="absolute top-6 right-6 text-mama-cream hover:text-mama-gold transition-colors">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <img id="lightbox-image" src="" alt="" class="max-w-full max-h-[90vh] object-contain rounded-lg" loading="lazy">
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
